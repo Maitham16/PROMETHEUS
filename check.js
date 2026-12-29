@@ -1,0 +1,6 @@
+const E=require('./lab.js')
+const n=Number(process.argv[2])
+const run=E.trial(0,n)
+console.log('Tests',run.log.map(a=>a.j+1).join(' '))
+console.log('Miss',run.error.toFixed(5))
+console.log('Y',run.weights[1].map(x=>x.toFixed(3)).join(' '))
