@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROMETHEUS · Discovery laboratory</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><h1><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M22 4C28 19 5 16 6 29C7 37 15 39 21 39C30 39 40 33 32 19Q28 10 22 4ZM19 36Q10 30 25 21Q31 34 19 36Z"/></svg>PROMETHEUS</h1>
+<nav><button id="room">Chamber</button><button id="front">Front</button><button id="above">Overhead</button></nav>
+<div class="row"><button id="csv">Export CSV</button><button id="help">Guide</button></div></header>
+<main><article>
+<canvas id="stage" aria-label="Drag to orbit the chamber. Scroll to zoom."></canvas>
+<section class="top"><div><small id="over"></small><h2 id="title"></h2></div><button id="focus">Latest probe</button></section>
+<div id="status" role="status"></div>
+<section class="bottom"><div id="legend"><b>Known</b><b>Predicted</b><b>Measured</b><b>Miss</b></div><span>Drag to orbit &nbsp; / &nbsp; Scroll to zoom</span></section>
+</article>
+<aside><div>
+<small>01 &nbsp; Training lab</small>
+<div class="row"><button id="lab0">Still</button><button id="lab1">East</button><button id="lab2">West</button><button id="lab3">Vortex</button></div>
+<div class="row"><button id="private">One axis each</button><button id="shared">Share readings</button></div>
+<label>Probes<input id="count" type="range" min="0" max="32" value="2"><output id="total"></output></label>
+<div class="row"><button id="reset">Zero</button><button id="one" class="hot">+1 probe</button><button id="train">Train 12</button></div>
+<small>02 &nbsp; Three learners</small>
+<div id="formula"></div>
+<div class="row"><button id="log">Probe log</button><button id="weights">Learned rules</button></div>
+<small>03 &nbsp; Blind test</small>
+<div class="row"><button id="test0">Still</button><button id="test1">East</button><button id="test2">West</button><button id="test3">Vortex</button></div>
+<label>Object<input type="range" id="object" min="1" max="25" value="1"><output id="id"></output></label>
+<div class="row stats"><div>Final miss<b id="miss"></b></div><div>Worst miss<b id="max"></b></div></div>
+<div class="row"><button id="batch">Test all 25</button><button id="reveal" class="hot">Release</button></div>
+</div></aside>
+<footer>
+<div class="row"><button id="blind">Hide path</button><button id="play">Play</button><button id="step">Step</button></div>
+<label>Tick<input id="time" type="range" min="1" max="18" value="1"><output id="tick"></output></label>
+<button id="end">To end</button></footer></main>
+<dialog id="modal"><form method="dialog"><button id="close">Close</button></form>
+<small>PROMETHEUS &nbsp; / &nbsp; Lab notes</small><h2 id="subject"></h2>
+<div id="report"></div>
+<div id="notes">
+<p>Choose a training room. Each learner predicts one coordinate. The three select the unused experiment with the largest combined uncertainty about its next reading. Each probe gives one new point. They update linear weights by recursive least squares. The data, calculations and graphics stay on this computer.</p>
+<p>The gold rings mark the first pair of positions. Purple is the forecast through tick 18. Release reveals the measured path in cyan. Final miss is the distance between endpoints. Worst miss checks every tick. Predictions outside the display range are omitted from the drawing and included in scoring.</p>
+<p>The test room can change without altering the learned weights. The 25 mystery starting pairs are excluded from training. Every object follows the same rule within one room. Its appearance is decorative. Labels like East and West describe currents in the model.</p>
+<p>Still has a constant downward change. East and West add damping and a sideways drift. In Vortex, one horizontal coordinate also affects the other. Compare One axis each with Share readings. All values use invented units. These agents can discover patterns their inputs and linear representation can express.</p>
+</div></dialog>
+<script src="assets/three.min.js"></script><script src="lab.js"></script><script src="chamber.js"></script><script src="studio.js"></script>
+</body></html>
